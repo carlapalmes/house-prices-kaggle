@@ -15,9 +15,9 @@ Kaggle competition [House Prices – Advanced Regression Techniques](https://www
 | Random Forest (baseline) | 0.13432 | — |
 | PyTorch neural network | 0.13068 | 0.12278 ± 0.01126 |
 | XGBoost (tuned) | 0.11273 | 0.11522 ± 0.00648 |
-| **Ensemble (85% XGBoost, 15% NN)** | **0.11234** | — |
+| **Ensemble (90% XGBoost, 10% NN)** | **0.11234** | — |
 
-XGBoost beats the neural network, which is expected with only 1,460 training rows of tabular data. Even so, giving the network 15% of the weight lowers the error a little, because it learns patterns the trees miss.
+XGBoost beats the neural network, which is expected with only 1,460 training rows of tabular data. Even so, giving the network 10% of the weight lowers the error a little, because it learns patterns the trees miss.
 
 ![Model comparison](results/model_comparison.png)
 
@@ -33,16 +33,18 @@ XGBoost beats the neural network, which is expected with only 1,460 training row
 
 **XGBoost.** Grid search over 972 parameter combinations with 5-fold cross-validation (4,860 fits). The best setting uses strong regularisation: learning rate 0.03, max depth 3, 0.6 row and column subsampling. Early stopping keeps 464 trees.
 
-**Ensemble.** I tested weights from 70/30 to 95/5. 85% XGBoost and 15% neural network gave the lowest validation error, practically tied with 90/10.
+**Ensemble.** I tested weights from 70/30 to 95/5. 90% XGBoost and 10% neural network gave the lowest validation error (tied with 85/15).
 
-The full write-up is in [House Prices Prediction Report.pdf](House%20Prices%20Prediction%20Report.pdf).
+**Submission.** Both models are retrained on all training houses and blended 90/10. The submitted file used XGBoost with 427 trees, max depth 4, learning rate 0.03, 0.6 subsampling, reg_alpha 0.01 and reg_lambda 1.0, very close to the grid search best, and the neural network trained for 39 epochs. Re-running the notebook reproduces `submission.csv` (differences only in floating-point rounding, below one millionth of a dollar).
+
+The full write-up is in [House Prices Prediction Report.docx](House%20Prices%20Prediction%20Report.docx).
 
 ## Project structure
 
 ```
 carlapalms/
 ├── README.md                            this file
-├── House Prices Prediction Report.pdf   two-page report
+├── House Prices Prediction Report.docx  two-page report
 ├── pyproject.toml                       package info and dependencies (src layout)
 ├── environment.yml                      conda environment "carlapalms"
 ├── submission.csv                       final Kaggle submission (written by the notebook)
