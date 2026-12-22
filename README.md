@@ -14,10 +14,10 @@ Kaggle competition [House Prices – Advanced Regression Techniques](https://www
 |---|---|---|
 | Random Forest (baseline) | 0.13432 | — |
 | PyTorch neural network | 0.13068 | 0.12278 ± 0.01126 |
-| XGBoost (tuned) | 0.11273 | 0.11660 ± 0.00736 |
-| **Ensemble (90% XGBoost, 10% NN)** | **0.11234** | — |
+| XGBoost (tuned) | 0.11273 | 0.11522 ± 0.00648 |
+| **Ensemble (85% XGBoost, 15% NN)** | **0.11234** | — |
 
-XGBoost beats the neural network, which is expected with only 1,460 training rows of tabular data. Even so, giving the network 10% of the weight lowers the error a little, because it learns patterns the trees miss.
+XGBoost beats the neural network, which is expected with only 1,460 training rows of tabular data. Even so, giving the network 15% of the weight lowers the error a little, because it learns patterns the trees miss.
 
 ![Model comparison](results/model_comparison.png)
 
@@ -31,9 +31,9 @@ XGBoost beats the neural network, which is expected with only 1,460 training row
 
 **Neural network.** Four layers (256 → 128 → 64 → 1) with BatchNorm, LeakyReLU and 10–15% dropout, trained with Adam, mini-batches of 64 and early stopping. Inputs are scaled to mean 0, std 1. I also standardised the target: log-price has a mean of about 12, and a network that starts with weights near zero wastes epochs learning that offset. This one change improved RMSLE from 0.29 to 0.13.
 
-**XGBoost.** Grid search over 972 parameter combinations with 5-fold cross-validation (4,860 fits). The best setting uses strong regularisation: learning rate 0.03, max depth 3, 0.6 row and column subsampling. Early stopping keeps 427 trees.
+**XGBoost.** Grid search over 972 parameter combinations with 5-fold cross-validation (4,860 fits). The best setting uses strong regularisation: learning rate 0.03, max depth 3, 0.6 row and column subsampling. Early stopping keeps 464 trees.
 
-**Ensemble.** I tested weights from 70/30 to 95/5. 90% XGBoost and 10% neural network gave the lowest validation error.
+**Ensemble.** I tested weights from 70/30 to 95/5. 85% XGBoost and 15% neural network gave the lowest validation error, practically tied with 90/10.
 
 The full write-up is in [House Prices Prediction Report.pdf](House%20Prices%20Prediction%20Report.pdf).
 
@@ -46,6 +46,7 @@ carlapalms/
 ├── pyproject.toml                       package info and dependencies (src layout)
 ├── environment.yml                      conda environment "carlapalms"
 ├── submission.csv                       final Kaggle submission (written by the notebook)
+├── data/                                train.csv and test.csv (not committed, see "How to run")
 ├── notebooks/
 │   └── house_prices_notebook.ipynb      main notebook: EDA, models, ensemble, submission
 ├── src/ie_house_prices/
@@ -68,7 +69,10 @@ pip install kagglehub
 pip install -e .
 ```
 
-The notebook downloads the competition data with `kagglehub`, which needs a Kaggle API token. Create one at [kaggle.com/settings](https://www.kaggle.com/settings) (API → Create New Token) and save it as `~/.kaggle/kaggle.json` with `chmod 600`. You also need to accept the competition rules on Kaggle once.
+The data is not in the repository. There are two ways to get it:
+
+- **Manual.** Download `train.csv` and `test.csv` from the [competition data page](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data) and put them in a `data/` folder in the project root. The notebook uses them if they are there.
+- **Automatic.** If `data/` is empty, the notebook downloads the files with `kagglehub`. This needs a Kaggle API token: create one at [kaggle.com/settings](https://www.kaggle.com/settings) (API → Create New Token), save it as `~/.kaggle/kaggle.json` with `chmod 600`, and accept the competition rules on Kaggle once.
 
 Then open the notebook and run all cells:
 
