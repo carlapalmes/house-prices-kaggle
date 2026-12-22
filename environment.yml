@@ -1,0 +1,15 @@
+name: carlapalms
+channels:
+  - defaults
+dependencies:
+  - pytest
+  - python=3.11
+  - pytorch
+  - jupyter
+  - pandas
+  - xgboost
+  - scikit-learn
+  - numpy
+  - ipykernel
+  - matplotlib
+  - seaborn
