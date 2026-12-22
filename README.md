@@ -37,14 +37,15 @@ XGBoost beats the neural network, which is expected with only 1,460 training row
 
 **Submission.** Both models are retrained on all training houses and blended 90/10. The submitted file used XGBoost with 427 trees, max depth 4, learning rate 0.03, 0.6 subsampling, reg_alpha 0.01 and reg_lambda 1.0, very close to the grid search best, and the neural network trained for 39 epochs. Re-running the notebook reproduces `submission.csv` (differences only in floating-point rounding, below one millionth of a dollar).
 
-The full write-up is in [House Prices Prediction Report.docx](House%20Prices%20Prediction%20Report.docx).
+The full write-up is in [House Prices Prediction Report.pdf](House%20Prices%20Prediction%20Report.pdf) (Word version: [.docx](House%20Prices%20Prediction%20Report.docx)).
 
 ## Project structure
 
 ```
 carlapalms/
 ├── README.md                            this file
-├── House Prices Prediction Report.docx  two-page report
+├── House Prices Prediction Report.pdf   two-page report
+├── House Prices Prediction Report.docx  the same report in Word
 ├── pyproject.toml                       package info and dependencies (src layout)
 ├── environment.yml                      conda environment "carlapalms"
 ├── submission.csv                       final Kaggle submission (written by the notebook)
